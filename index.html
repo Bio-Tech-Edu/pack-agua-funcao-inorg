@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PACK Química | Água, Funções Inorgânicas e Neutralização — Pré-Enem Digit@l MT</title>
+  <style>
+    :root {
+      --primary: #0b4f6c;
+      --primary-dark: #07364a;
+      --accent: #e07a5f;
+      --accent-soft: #fdf0ec;
+      --success: #1b7f5c;
+      --success-bg: #e7f6f0;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #1d2939;
+      --muted: #475467;
+      --border: #d0d5dd;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(11, 79, 108, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Cabeçalho Web */
+    .pack-topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+      display: block;
+    }
+    .pack-title-mini {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .xp-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .pack-pdf-btn {
+      background: #ffb703;
+      color: #102a43;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pack-pdf-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .logos {
+      display: flex;
+      justify-content: center; /* Centraliza os logos horizontalmente */
+      align-items: center;     /* Alinha os logos verticalmente no centro */
+      flex-wrap: wrap;         /* Permite quebra de linha em telas pequenas */
+      gap: 32px;               /* Espaçamento entre os logos */
+      padding: 20px;
+      background-color: #ffffff;
+    }
+
+    .logos img {
+      max-height: 70px;        /* Mantém todas as imagens na mesma altura máxima */
+      width: auto;             /* Preserva a proporção original sem distorcer */
+      object-fit: contain;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .logos img:hover {
+      transform: scale(1.05);  /* Efeito sutil de destaque ao passar o mouse */
+    }
+
+    /* Ajuste para telas de celular */
+    @media (max-width: 600px) {
+      .logos {
+        gap: 20px;
+      }
+      .logos img {
+        max-height: 50px;
+      }
+    }
+
+    /* Barra de Progresso */
+    .progress-wrap {
+      max-width: 1020px;
+      margin: 0.6rem auto 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: #2ec4b6;
+      transition: width 0.3s ease;
+    }
+
+    /* Abas PACK */
+    .pack-tabs-nav {
+      max-width: 1020px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    /* Container Principal */
+    main {
+      max-width: 1020px;
+      margin: 1.25rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .pack-tab-panel { display: none; }
+    .pack-tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #9a3412;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    h1, h2, h3 { color: var(--primary-dark); line-height: 1.25; }
+    h1 { margin: 0.25rem 0 0.5rem; font-size: 1.75rem; }
+    h2 { margin-top: 0; font-size: 1.35rem; }
+    .subtitle { color: var(--muted); font-size: 1.02rem; margin-top: 0; }
+
+    /* Caixa PBL / Provocação */
+    .callout {
+      border-left: 5px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 1rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+    .callout-info {
+      border-left-color: var(--primary);
+      background: #eef6fa;
+    }
+    .formula-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.08rem;
+      text-align: center;
+      margin: 0.85rem 0;
+    }
+
+    /* Dialog Cards (Pistas GBL) */
+    .clue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .clue-card {
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1rem;
+      background: #f8fbfd;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .clue-card:hover { transform: translateY(-2px); }
+    .clue-card.opened { background: var(--success-bg); border-color: var(--success); }
+    .clue-front { font-weight: 800; color: var(--primary-dark); margin-bottom: 0.45rem; }
+    .clue-back { display: none; font-size: 0.92rem; color: var(--text); border-top: 1px dashed var(--border); padding-top: 0.5rem; margin-top: 0.5rem; }
+    .clue-card.opened .clue-back { display: block; }
+
+    /* Input de Hipótese */
+    .hypothesis-input {
+      width: 100%;
+      min-height: 70px;
+      padding: 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Carrossel (Course Presentation 1/8 a 8/8) */
+    .carousel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .slide-counter {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .carousel-slide { display: none; }
+    .carousel-slide.active { display: block; }
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      gap: 0.75rem;
+    }
+    .nav-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { background: #98a2b3; cursor: not-allowed; }
+    .nav-btn.secondary { background: #e4e7ec; color: var(--text); }
+
+    /* Microchecagens */
+    .mini-check {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .mini-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 0.4rem;
+      margin-top: 0.4rem;
+    }
+    .mini-feedback {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .mini-feedback.show { display: block; background: var(--success-bg); color: #065f46; border: 1px solid #a7f3d0; }
+
+    /* Hotspots Escala de pH */
+    .ph-bar-wrap { position: relative; margin: 1.25rem 0 0.75rem; }
+    .ph-gradient {
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #dc2626 0%, #f97316 20%, #eab308 38%, #22c55e 50%, #0ea5e9 70%, #4f46e5 88%, #581c87 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.75rem;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .hotspot-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .hotspot-btn {
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .hotspot-btn.active { background: var(--primary); color: #fff; }
+    .hotspot-display {
+      margin-top: 0.75rem;
+      padding: 0.9rem 1rem;
+      background: #eef6fa;
+      border-radius: 8px;
+      border: 1px solid #bae6fd;
+      font-size: 0.94rem;
+    }
+
+    /* Juxtaposition (Antes vs Depois) */
+    .jux-controls { margin: 0.75rem 0; }
+    .jux-controls input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .jux-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    .jux-pane {
+      padding: 1rem;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .jux-before { background: #fef2f2; border-color: #fca5a5; }
+    .jux-after { background: #ecfdf5; border-color: #6ee7b7; }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+    th { background: #edf2f7; color: var(--primary-dark); }
+
+    /* Quiz ENEM */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    .tri-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-left: 0.4rem;
+    }
+    .tri-facil { background: #dcfce7; color: #166534; }
+    .tri-medio { background: #fef9c3; color: #854d0e; }
+    .tri-dificil { background: #fee2e2; color: #991b1b; }
+    .options-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .option-btn:hover { border-color: var(--primary); background: #f8fbfd; }
+    .option-btn.correct { background: var(--success-bg); border-color: var(--success); font-weight: 700; }
+    .option-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+    .option-letter {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .quiz-feedback {
+      margin-top: 0.9rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 9px;
+      display: none;
+      font-size: 0.94rem;
+    }
+    .quiz-feedback.show-ok { display: block; background: var(--success-bg); border: 1.5px solid var(--success); color: #064e3b; }
+    .quiz-feedback.show-err { display: block; background: var(--danger-bg); border: 1.5px solid var(--danger); color: #7f1d1d; }
+
+    /* Exclusivo de impressão */
+    .print-only { display: none; }
+    .hybrid-box {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      border: 1.5px dashed var(--primary);
+      padding: 0.85rem;
+      border-radius: 10px;
+      background: #f8fbfd;
+      margin-top: 0.9rem;
+    }
+
+    @media (max-width: 680px) {
+      .pack-tabs-nav { grid-template-columns: 1fr; }
+      .jux-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =======================================================
+       MÓDULO DE IMPRESSÃO / PDF DINÂMICO (@media print)
+       ======================================================= */
+    @media print {
+      @page { size: A4 portrait; margin: 14mm 13mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff; font-size: 10.5pt; color: #111; }
+      .no-print, .pack-topbar, .pack-tabs-nav, .carousel-controls, .jux-controls, .hotspot-row, .mini-btn { display: none !important; }
+      .print-only { display: block !important; }
+
+      .print-header {
+        border-bottom: 3px solid var(--primary);
+        padding-bottom: 8pt;
+        margin-bottom: 14pt;
+      }
+      .print-header small { display: block; color: var(--primary); font-weight: 700; text-transform: uppercase; }
+      .print-header h1 { font-size: 16pt; margin: 4pt 0 2pt; }
+
+      .pack-tab-panel { display: block !important; margin-bottom: 14pt; }
+      .card, .quiz-card { box-shadow: none; border: 1px solid #cbd5e1; padding: 11pt; break-inside: avoid; page-break-inside: avoid; }
+      .clue-back { display: block !important; }
+      .carousel-slide {
+        display: block !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 11pt;
+        margin-bottom: 11pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .jux-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8pt; }
+      .jux-pane { opacity: 1 !important; transform: none !important; }
+      .quiz-feedback { display: none !important; }
+      .option-btn { border: 1px solid #94a3b8; background: #fff !important; font-weight: 400 !important; padding: 5pt 8pt; }
+      .hotspot-print-legend { margin-top: 8pt; padding-left: 16pt; font-size: 9.5pt; }
+      .print-answer-key {
+        display: block !important;
+        break-before: page;
+        page-break-before: always;
+      }
+      .answer-key-item {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10pt;
+        margin-bottom: 10pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      svg, table, figure { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho Institucional (Exclusivo para PDF / Impressão) -->
+  <header class="print-only print-header">
+    <small>SEDUC-MT · Projeto Pré-Enem Digit@l MT · Química (C7 – H24 | Item QUI-S1-02)</small>
+    <h1>PACK Interativo: Água, Funções Inorgânicas e Reação de Neutralização</h1>
+    <p style="margin:0; font-size:9.5pt; color:#475467;">Roteiro Apostilado Dinâmico — Versão Estudante (Foco ENEM 2027)</p>
+    <div class="logos">
+      <img src="assets/biotech_edudesign.png" alt="Bio+Tech EduDesign" />
+      <img src="assets/pre_enem.png" alt="Pré-Enem Digit@l MT" />
+      <img src="assets/gov_mato_grosso.png" alt="Governo do Estado de Mato Grosso" />
+    </div>
+  </header>
+
+  <!-- Barra Superior Interativa (Web) -->
+  <header class="pack-topbar no-print">
+    <div class="topbar-inner">
+      <div class="logos">
+        <img src="assets/biotech_edudesign.png" alt="Bio+Tech EduDesign" />
+        <img src="assets/pre_enem.png" alt="Pré-Enem Digit@l MT" />
+        <img src="assets/gov_mato_grosso.png" alt="Governo do Estado de Mato Grosso" />
+      </div>
+      <div>
+        <span class="brand-tag">SEDUC-MT · Pré-Enem Digit@l MT · Química (QUI-S1-02)</span>
+        <p class="pack-title-mini">Solo azedo, soja travada: Água, Ácidos, Bases, Sais e Neutralização</p>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="xp-badge" class="xp-pill" aria-live="polite">⭐ 0 XP · Estagiário(a)</span>
+        <button id="btn-export-pdf" class="pack-pdf-btn" type="button" aria-label="Baixar ou imprimir roteiro completo em PDF">
+          🖨️ Baixar / Imprimir PDF
+        </button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <span id="progress-label">Progresso da Missão: 10%</span>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegação PACK (Abas) -->
+  <nav class="pack-tabs-nav no-print" role="tablist" aria-label="Etapas do Roteiro PACK">
+    <button class="tab-btn" role="tab" id="tab-partiu" aria-selected="true" aria-controls="panel-partiu" data-tab="partiu">1. #partiu (Missão PBL)</button>
+    <button class="tab-btn" role="tab" id="tab-borala" aria-selected="false" aria-controls="panel-borala" data-tab="borala">2. Bora lá! (Evidências 1/8)</button>
+    <button class="tab-btn" role="tab" id="tab-entendeu" aria-selected="false" aria-controls="panel-entendeu" data-tab="entendeu">3. E aí, entendeu? (ENEM)</button>
+  </nav>
+
+  <main>
+    <!-- ======================================================
+         ETAPA 1: #partiu
+         ====================================================== -->
+    <section id="panel-partiu" class="pack-tab-panel active" role="tabpanel" aria-labelledby="tab-partiu">
+      <div class="card">
+        <span class="hero-badge">#partiu · Operação pH Equilibrado (PBL + GBL)</span>
+        <h1>Solo azedo, soja travada: que calagem é essa?</h1>
+        <p class="subtitle">Descubra por que a água transforma substâncias invisíveis em ácidos, bases e sais — e como a neutralização salva desde o seu estômago até as lavouras de Mato Grosso.</p>
+
+        <!-- Ilustração Vetorial SVG (Caso Fazenda Esperança - Sorriso/MT) -->
+        <figure style="margin:1rem 0;">
+          <svg viewBox="0 0 800 220" width="100%" role="img" aria-label="Comparação entre solo ácido do Cerrado em pH 4,5 e solo corrigido com calcário em pH 6,2">
+            <rect x="0" y="0" width="390" height="220" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+            <rect x="0" y="135" width="390" height="85" rx="0" fill="#b45309" opacity="0.28"/>
+            <text x="20" y="32" font-size="16" font-weight="bold" fill="#991b1b">ANTES: Solo Ácido do Cerrado (Sorriso-MT)</text>
+            <rect x="20" y="44" width="110" height="28" rx="6" fill="#dc2626"/>
+            <text x="34" y="63" font-size="14" font-weight="bold" fill="#ffffff">pH = 4,5</text>
+            <circle cx="190" cy="175" r="14" fill="#dc2626"/><text x="181" y="180" font-size="12" fill="#fff" font-weight="bold">H+</text>
+            <circle cx="245" cy="165" r="14" fill="#dc2626"/><text x="236" y="170" font-size="12" fill="#fff" font-weight="bold">H+</text>
+            <circle cx="305" cy="178" r="16" fill="#7c2d12"/><text x="291" y="183" font-size="11" fill="#fff" font-weight="bold">Al3+</text>
+            <path d="M95 135 L95 95 M95 110 L75 102 M95 106 L114 98" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/>
+            <path d="M95 135 L85 155 M95 135 L105 152" stroke="#78350f" stroke-width="3"/>
+            <text x="20" y="206" font-size="12" fill="#7f1d1d">Raízes atrofiadas · Fósforo bloqueado · Excesso de H+</text>
+
+            <rect x="410" y="0" width="390" height="220" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+            <rect x="410" y="135" width="390" height="85" rx="0" fill="#15803d" opacity="0.22"/>
+            <text x="430" y="32" font-size="16" font-weight="bold" fill="#065f46">DEPOIS: Calagem com Calcário (CaCO3)</text>
+            <rect x="430" y="44" width="110" height="28" rx="6" fill="#16a34a"/>
+            <text x="444" y="63" font-size="14" font-weight="bold" fill="#ffffff">pH = 6,2</text>
+            <circle cx="620" cy="100" r="16" fill="#0b4f6c"/><text x="598" y="104" font-size="11" fill="#fff" font-weight="bold">CaCO3</text>
+            <text x="650" y="105" font-size="13" fill="#065f46" font-weight="bold">+ 2H+ → Ca2+ + H2O + CO2</text>
+            <path d="M510 135 L510 78 M510 105 L485 90 M510 100 L535 86 M510 85 L495 72" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M510 135 L488 182 M510 135 L510 190 M510 135 L534 180" stroke="#166534" stroke-width="3"/>
+            <text x="430" y="206" font-size="12" fill="#065f46">Acidez neutralizada · Raízes profundas · Soja vigorosa</text>
+          </svg>
+        </figure>
+
+        <p><strong>Se liga nessa treta real!</strong> Imagina que você começou um estágio em Química Agrícola em uma fazenda em <strong>Sorriso (MT)</strong>. O produtor escolheu sementes certificadas, adubou o solo e a chuva veio no tempo certo… mas a soja simplesmente <strong>travou</strong>! No laboratório, o sensor mergulhado na terra com água destilada piscou vermelho: <strong>pH 4,5 (solo muito ácido)</strong>. No dia seguinte, um trator espalhou toneladas de um pó branco: <strong>calcário agrícola (CaCO<sub>3</sub>)</strong>. Como "pedra moída" na terra molhada consegue desazedar o solo?</p>
+
+        <div class="callout">
+          <strong>Desafio de Palpite (Levantamento de Hipóteses):</strong> O que existe em comum entre jogar <em>calcário no solo ácido do Cerrado</em>, tomar <em>leite de magnésia quando bate azia</em> e espremer <em>limão ou vinagre no peixe</em> para tirar o cheiro forte?
+          <textarea id="hypothesis-text" class="hypothesis-input no-print" placeholder="Escreva seu palpite inicial aqui antes de virar as pistas..."></textarea>
+        </div>
+
+        <h3>Cartas de Pistas Investigativas (clique para virar e ganhar +15 XP cada)</h3>
+        <div class="clue-grid">
+          <div class="clue-card" tabindex="0" role="button" aria-expanded="false" data-clue="1">
+            <div class="clue-front">🔍 Pista #1: O segredo não funciona no seco!</div>
+            <div class="clue-back">A calagem depende da <strong>água da chuva ou irrigação</strong>. Sem água, ácidos, bases e sais sólidos quase não liberam íons livres — e sem íons móveis, a reação química no solo trava!</div>
+          </div>
+          <div class="clue-card" tabindex="0" role="button" aria-expanded="false" data-clue="2">
+            <div class="clue-front">⚠️ Pista #2: Quem é o vilão invisível do solo ácido?</div>
+            <div class="clue-back">O excesso de íons <strong>H<sup>+</sup></strong> na solução do solo derruba o pH, "prende" o fósforo e libera íons alumínio (Al<sup>3+</sup>) que intoxicam as raízes da soja.</div>
+          </div>
+          <div class="clue-card" tabindex="0" role="button" aria-expanded="false" data-clue="3">
+            <div class="clue-front">⚡ Pista #3: Oposto atrai (e anula!)</div>
+            <div class="clue-back">Para derrubar um excesso de ácido (H<sup>+</sup>), a Química chama seu oposto: uma substância de <strong>caráter básico/alcalino</strong>. Quando os dois se encontram, acontece uma <strong>reação de neutralização</strong>!</div>
+          </div>
+        </div>
+
+        <div class="carousel-controls no-print">
+          <span></span>
+          <button class="nav-btn" type="button" onclick="switchTab('borala')">Avançar para Bora lá! →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         ETAPA 2: Bora lá! (8 Slides Progressivos)
+         ====================================================== -->
+    <section id="panel-borala" class="pack-tab-panel" role="tabpanel" aria-labelledby="tab-borala">
+      <div class="card">
+        <div class="carousel-header">
+          <div>
+            <span class="hero-badge">Bora lá! · Trilha de Evidências Científicas</span>
+            <h2 style="margin-bottom:0;">Construção Conceitual: da Água à Neutralização</h2>
+          </div>
+          <span id="slide-counter" class="slide-counter no-print">Slide 1 / 8</span>
+        </div>
+
+        <!-- Slide 1/8 -->
+        <article class="carousel-slide active" data-slide="1">
+          <h3>1/8 · A Água: o palco onde os íons ganham vida</h3>
+          <p>A molécula de água (<strong>H<sub>2</sub>O</strong>) tem geometria angular e é <strong>fortemente polar</strong>: o oxigênio concentra carga parcial negativa (&delta;<sup>&minus;</sup>) e os hidrogênios ficam positivos (&delta;<sup>+</sup>). Por isso, a água age como um "ímã molecular" de duas formas:</p>
+          <ul>
+            <li><strong>Ionização:</strong> a água quebra ligações covalentes de moléculas polares (como o gás HCl) e <strong>cria íons novos</strong> (H<sup>+</sup> e Cl<sup>&minus;</sup>).</li>
+            <li><strong>Dissociação iônica:</strong> a água apenas <strong>separa íons</strong> que já existiam presos em um cristal iônico (como bases NaOH e sais NaCl).</li>
+          </ul>
+          <p><strong>Resumo de ouro:</strong> substâncias que liberam íons livres em água conduzem corrente elétrica e são chamadas de <strong>eletrólitos</strong>.</p>
+          <div class="mini-check">
+            <strong>Checagem relâmpago:</strong> Água destilada totalmente pura acende uma lâmpada em circuito simples?
+            <div>
+              <button class="mini-btn" type="button" onclick="showMiniFeedback('fb-s1', 'Na mosca! A água pura sofre autoionização minúscula, praticamente não conduzindo corrente. Quem conduz eletricidade de verdade são os íons dissolvidos nela!')">Não, praticamente não conduz</button>
+              <button class="mini-btn" type="button" onclick="showMiniFeedback('fb-s1', 'Pegadinha clássica! A água da torneira conduz por causa dos sais dissolvidos, mas água pura (destilada) tem concentração ínfima de íons e não acende a lâmpada.')">Sim, conduz com força</button>
+            </div>
+            <div id="fb-s1" class="mini-feedback"></div>
+          </div>
+        </article>
+
+        <!-- Slide 2/8 -->
+        <article class="carousel-slide" data-slide="2">
+          <h3>2/8 · Ácidos: o time do H<sup>+</sup> (e do sabor azedo!)</h3>
+          <p>Segundo <strong>Arrhenius</strong>, <strong>ácido</strong> é toda substância molecular que, ao ser dissolvida em água, sofre ionização liberando como único cátion o íon <strong>H<sup>+</sup></strong> (ou hidrônio, H<sub>3</sub>O<sup>+</sup>):</p>
+          <div class="formula-box">HCl<sub>(g)</sub> &nbsp;&xrightarrow{H₂O}&nbsp; H<sup>+</sup><sub>(aq)</sub> + Cl<sup>&minus;</sup><sub>(aq)</sub></div>
+          <table>
+            <thead>
+              <tr><th>Fórmula</th><th>Nome Oficial</th><th>Classificação</th><th>Onde aparece no ENEM / cotidiano</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>HCl</strong></td><td>Ácido clorídrico</td><td>Hidrácido (sem O) · Forte</td><td>Suco gástrico (digestão) e ácido muriático</td></tr>
+              <tr><td><strong>H<sub>2</sub>SO<sub>4</sub></strong></td><td>Ácido sulfúrico</td><td>Oxiácido (com O) · Forte</td><td>Baterias automotivas e chuva ácida industrial</td></tr>
+              <tr><td><strong>H<sub>2</sub>CO<sub>3</sub></strong></td><td>Ácido carbônico</td><td>Oxiácido · Fraco/Instável</td><td>Refrigerantes, água com gás e acidez natural da chuva</td></tr>
+              <tr><td><strong>CH<sub>3</sub>COOH</strong></td><td>Ácido etanoico (acético)</td><td>Ácido orgânico · Fraco</td><td>Vinagre culinário (ótimo para neutralizar aminas!)</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- Slide 3/8 -->
+        <article class="carousel-slide" data-slide="3">
+          <h3>3/8 · Bases (Hidróxidos): o time do OH<sup>&minus;</sup></h3>
+          <p>Para <strong>Arrhenius</strong>, <strong>base</strong> é todo composto (em geral iônico) que, em solução aquosa, sofre dissociação liberando como único ânion a hidroxila <strong>OH<sup>&minus;</sup></strong> (sabor adstringente, que "amarra a boca"):</p>
+          <div class="formula-box">NaOH<sub>(s)</sub> &nbsp;&xrightarrow{H₂O}&nbsp; Na<sup>+</sup><sub>(aq)</sub> + OH<sup>&minus;</sup><sub>(aq)</sub></div>
+          <ul>
+            <li><strong>NaOH (Hidróxido de sódio — soda cáustica):</strong> base forte e muito solúvel; usada em sabões e desentupidores.</li>
+            <li><strong>Ca(OH)<sub>2</sub> (Hidróxido de cálcio — cal hidratada):</strong> construção civil, tratamento de água e ajuste de acidez.</li>
+            <li><strong>Mg(OH)<sub>2</sub> (Hidróxido de magnésio — leite de magnésia):</strong> base fraca e pouco solúvel, usada como antiácido estomacal.</li>
+            <li><strong>NH<sub>4</sub>OH (Solução aquosa de amônia):</strong> base fraca presente em produtos de limpeza.</li>
+          </ul>
+          <div class="callout callout-info">
+            <strong>Olho no ENEM:</strong> Por que tomamos <strong>Mg(OH)<sub>2</sub></strong> para azia e nunca <strong>NaOH</strong>? Porque o NaOH é uma base forte e solúvel (altamente corrosiva), enquanto o Mg(OH)<sub>2</sub> é uma base fraca e pouquíssimo solúvel, neutralizando apenas o excesso de HCl sem queimar o esôfago.
+          </div>
+        </article>
+
+        <!-- Slide 4/8 -->
+        <article class="carousel-slide" data-slide="4">
+          <h3>4/8 · Escala de pH e Indicadores: o "radar" da acidez (Image Hotspots)</h3>
+          <p>A <strong>escala de pH</strong> (0 a 14 a 25 °C) mede a concentração de íons H<sup>+</sup>: <strong>pH &lt; 7</strong> indica meio ácido, <strong>pH = 7</strong> é neutro e <strong>pH &gt; 7</strong> é básico. Clique nos marcadores abaixo para explorar exemplos reais:</p>
+
+          <div class="ph-bar-wrap" data-hotspot-container="ph-scale">
+            <div class="ph-gradient" aria-hidden="true">
+              <span>0 (Muito Ácido)</span><span>7 (Neutro)</span><span>14 (Muito Básico)</span>
+            </div>
+            <div class="hotspot-row no-print">
+              <button class="hotspot-btn active" type="button" data-hotspot-title="pH 1,5 – Suco Gástrico (HCl)" data-hotspot-text="Extremamente ácido para digerir proteínas e eliminar microrganismos. Fenolftaleína permanece incolor.">+ pH 1,5</button>
+              <button class="hotspot-btn" type="button" data-hotspot-title="pH 2,5 – Vinagre e Limão" data-hotspot-text="Ácidos fracos orgânicos (etanoico e cítrico). Deixam o extrato de repolho roxo avermelhado.">+ pH 2,5</button>
+              <button class="hotspot-btn" type="button" data-hotspot-title="pH 4,5 – Solo Ácido do Cerrado MT" data-hotspot-text="Caso PBL da Fazenda Esperança! Excesso de H+ trava a soja e libera Al3+ tóxico para as raízes.">+ pH 4,5 (MT)</button>
+              <button class="hotspot-btn" type="button" data-hotspot-title="pH 6,2 – Faixa Ideal Agrícola" data-hotspot-text="Alvo da calagem! Maximiza a disponibilidade de nitrogênio, fósforo, potássio, cálcio e magnésio.">+ pH 6,2 (Alvo)</button>
+              <button class="hotspot-btn" type="button" data-hotspot-title="pH 7,0 – Água Pura (25 °C)" data-hotspot-text="Meio neutro exato: a concentração de H+ é igual à concentração de OH− (10^-7 mol/L).">+ pH 7,0</button>
+              <button class="hotspot-btn" type="button" data-hotspot-title="pH 10,5 – Leite de Magnésia" data-hotspot-text="Meio básico/alcalino. Deixa a fenolftaleína rosa pink e neutraliza a acidez estomacal.">+ pH 10,5</button>
+            </div>
+            <div id="hotspot-display" class="hotspot-display no-print">
+              <strong>pH 1,5 – Suco Gástrico (HCl):</strong> Extremamente ácido para digerir proteínas e eliminar microrganismos. Fenolftaleína permanece incolor.
+            </div>
+          </div>
+
+          <aside class="hybrid-box">
+            <svg width="68" height="68" viewBox="0 0 68 68" role="img" aria-label="Código visual para acesso ao simulador PhET Escala de pH">
+              <rect width="68" height="68" fill="#ffffff" stroke="#0b4f6c" stroke-width="2" rx="6"/>
+              <rect x="8" y="8" width="18" height="18" fill="#0b4f6c"/><rect x="12" y="12" width="10" height="10" fill="#fff"/><rect x="15" y="15" width="4" height="4" fill="#0b4f6c"/>
+              <rect x="42" y="8" width="18" height="18" fill="#0b4f6c"/><rect x="46" y="12" width="10" height="10" fill="#fff"/><rect x="49" y="15" width="4" height="4" fill="#0b4f6c"/>
+              <rect x="8" y="42" width="18" height="18" fill="#0b4f6c"/><rect x="12" y="46" width="10" height="10" fill="#fff"/><rect x="15" y="49" width="4" height="4" fill="#0b4f6c"/>
+              <rect x="30" y="30" width="8" height="8" fill="#0b4f6c"/><rect x="44" y="34" width="6" height="6" fill="#0b4f6c"/><rect x="36" y="46" width="10" height="10" fill="#0b4f6c"/><rect x="52" y="48" width="8" height="8" fill="#0b4f6c"/>
+            </svg>
+            <div>
+              <strong>Ponte Híbrida (Laboratório Virtual PhET Colorado):</strong>
+              <p style="margin:0.2rem 0 0; font-size:0.88rem;">Teste líquidos do cotidiano e diluições no simulador gratuito: <code>https://phet.colorado.edu/pt_BR/simulations/ph-scale</code></p>
+            </div>
+          </aside>
+        </article>
+
+        <!-- Slide 5/8 -->
+        <article class="carousel-slide" data-slide="5">
+          <h3>5/8 · Reação de Neutralização: o encontro que zera o jogo</h3>
+          <p>Quando um <strong>ácido</strong> reage com uma <strong>base</strong>, o íon H<sup>+</sup> do ácido se une ao íon OH<sup>&minus;</sup> da base formando <strong>água (H<sub>2</sub>O)</strong>, enquanto o cátion da base e o ânion do ácido formam um <strong>sal</strong>:</p>
+          <div class="formula-box">2 HCl<sub>(aq)</sub> + Mg(OH)<sub>2(s)</sub> &nbsp;&rarr;&nbsp; MgCl<sub>2(aq)</sub> + 2 H<sub>2</sub>O<sub>(l)</sub></div>
+          <p>Na forma iônica simplificada, o coração de toda neutralização clássica em água é sempre:</p>
+          <div class="formula-box">H<sup>+</sup><sub>(aq)</sub> + OH<sup>&minus;</sup><sub>(aq)</sub> &nbsp;&rarr;&nbsp; H<sub>2</sub>O<sub>(l)</sub></div>
+          <div class="mini-check">
+            <strong>Desafio de Balanceamento:</strong> Na reação <code>__ HCl + 1 Ca(OH)₂ → 1 CaCl₂ + __ H₂O</code>, quais coeficientes completam corretamente as lacunas?
+            <div>
+              <button class="mini-btn" type="button" onclick="showMiniFeedback('fb-s5', 'Perfeito! Como o Ca(OH)₂ libera 2 OH⁻, precisamos de 2 HCl (2 H⁺) para formar exatamente 2 moléculas de H₂O.')">2 e 2</button>
+              <button class="mini-btn" type="button" onclick="showMiniFeedback('fb-s5', 'Quase! Observe que o Ca(OH)₂ tem duas hidroxilas (OH⁻), logo exige 2 H⁺ para neutralização total.')">1 e 2</button>
+            </div>
+            <div id="fb-s5" class="mini-feedback"></div>
+          </div>
+        </article>
+
+        <!-- Slide 6/8 -->
+        <article class="carousel-slide" data-slide="6">
+          <h3>6/8 · Sais e Hidrólise Salina: nem todo sal é neutro! (Comparador)</h3>
+          <p>Por que o <strong>calcário (CaCO<sub>3</sub>)</strong>, que é um <strong>SAL</strong>, consegue neutralizar o solo ácido? Por causa da <strong>hidrólise salina</strong>: em água, sais podem deixar o meio ácido, básico ou neutro conforme a força do ácido e da base de origem:</p>
+          <ul>
+            <li><strong>Sal Neutro (pH = 7):</strong> ácido forte + base forte (ex.: NaCl, KNO<sub>3</sub>).</li>
+            <li><strong>Sal Básico (pH &gt; 7):</strong> base forte + ácido fraco (ex.: <strong>CaCO<sub>3</sub></strong>, NaHCO<sub>3</sub>, Na<sub>3</sub>PO<sub>4</sub>) &rarr; aumenta o pH!</li>
+            <li><strong>Sal Ácido (pH &lt; 7):</strong> ácido forte + base fraca (ex.: <strong>(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></strong>, Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>) &rarr; reduz o pH!</li>
+          </ul>
+          <div class="jux-controls no-print">
+            <label for="jux-slider"><strong>Deslize para comparar o efeito da Calagem no solo do Cerrado:</strong></label>
+            <input id="jux-slider" type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="jux-grid">
+            <div class="jux-pane jux-before" id="jux-before">
+              <strong>ANTES DA CALAGEM (pH 4,5)</strong>
+              <p style="margin:0.4rem 0 0; font-size:0.9rem;">Excesso de íons H<sup>+</sup> e alumínio livre (Al<sup>3+</sup>). Fósforo indisponível; raízes rasas e lavoura travada.</p>
+            </div>
+            <div class="jux-pane jux-after" id="jux-after">
+              <strong>DEPOIS DA CALAGEM (pH 6,2)</strong>
+              <p style="margin:0.4rem 0 0; font-size:0.9rem;">CaCO<sub>3</sub> consome H<sup>+</sup> por neutralização, precipita Al(OH)<sub>3</sub> inofensivo, fornece Ca<sup>2+</sup> e destrava nutrientes.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 7/8 -->
+        <article class="carousel-slide" data-slide="7">
+          <h3>7/8 · Raio-X da Calagem em MT (e o Alerta do Solo Alcalino)</h3>
+          <p>Agora o mistério da Fazenda Esperança está 100% resolvido! Na presença da umidade do solo, o carbonato de cálcio do calcário neutraliza os íons H<sup>+</sup>:</p>
+          <div class="formula-box">CaCO<sub>3(s)</sub> + 2 H<sup>+</sup><sub>(aq)</sub> &nbsp;&rarr;&nbsp; Ca<sup>2+</sup><sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub> + CO<sub>2(g)</sub></div>
+          <div class="callout">
+            <strong>Atenção estratégica para o ENEM (Solo Ácido vs. Solo Alcalino):</strong>
+            <ul style="margin:0.4rem 0 0;">
+              <li><strong>Solo Ácido (pH &lt; 5,5):</strong> precisa <em>subir</em> o pH &rarr; usa-se sal básico como <strong>CaCO<sub>3</sub></strong>.</li>
+              <li><strong>Solo Alcalino (pH &gt; 7,5):</strong> precisa <em>baixar</em> o pH para ~6 &rarr; usa-se sal ácido que não intoxique as plantas, como o <strong>sulfato de amônio, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></strong> (evite sais de alumínio como Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>!).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Slide 8/8 -->
+        <article class="carousel-slide" data-slide="8">
+          <h3>8/8 · Além de Arrhenius: Brønsted-Lowry e a Química na Cozinha</h3>
+          <p>Para gabaritar questões avançadas do ENEM, domine a <strong>Teoria Protônica de Brønsted-Lowry</strong>:</p>
+          <ul>
+            <li><strong>Ácido:</strong> espécie química que <strong>doa próton (H<sup>+</sup>)</strong>.</li>
+            <li><strong>Base:</strong> espécie química que <strong>recebe próton (H<sup>+</sup>)</strong> (mesmo sem ter OH<sup>&minus;</sup> na fórmula!).</li>
+          </ul>
+          <p><strong>Aplicação real:</strong> O cheiro forte de peixe vem de <strong>aminas</strong> (bases orgânicas como a metilamina, CH<sub>3</sub>NH<sub>2</sub>). Ao adicionar <strong>vinagre</strong> (ácido etanoico, CH<sub>3</sub>COOH, <em>K<sub>a</sub></em> = 1,8 &times; 10<sup>&minus;5</sup>) ou limão, o ácido doa H<sup>+</sup> à amina, formando um sal não volátil sem odor:</p>
+          <div class="formula-box">CH<sub>3</sub>NH<sub>2</sub> (base) + CH<sub>3</sub>COOH (ácido) &nbsp;&rarr;&nbsp; CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> + CH<sub>3</sub>COO<sup>&minus;</sup> (sal inodoro)</div>
+          <p><strong>Dica de leitura de tabela:</strong> Quanto maior o <em>K<sub>a</sub></em>, mais forte o ácido (cuidado com expoentes negativos: 10<sup>&minus;5</sup> é muito maior que 10<sup>&minus;15</sup>!). Evidências 8/8 completas — bora para o desafio final!</p>
+        </article>
+
+        <div class="carousel-controls no-print">
+          <button id="btn-prev-slide" class="nav-btn secondary" type="button" disabled>← Anterior</button>
+          <button id="btn-next-slide" class="nav-btn" type="button">Próximo Slide →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         ETAPA 3: E aí, entendeu? (Quiz ENEM + xAPI)
+         ====================================================== -->
+    <section id="panel-entendeu" class="pack-tab-panel" role="tabpanel" aria-labelledby="tab-entendeu">
+      <div class="card">
+        <span class="hero-badge">E aí, entendeu? · Desafio Final ENEM (TRI: Fácil → Médio → Difícil)</span>
+        <h2>Valide sua Missão com 3 Questões no Padrão ENEM</h2>
+        <p style="margin-bottom:0;">Selecione uma alternativa em cada questão para receber feedback imediato detalhado — tanto no acerto quanto nos distratores.</p>
+      </div>
+
+      <div id="quiz-container"></div>
+
+      <div class="card">
+        <h3>Check-in Metacognitivo (Caderno de Erros)</h3>
+        <ol style="margin-bottom:0;">
+          <li>Qual conceito deste PACK (polaridade da água, escala de pH, neutralização ou hidrólise salina) ficou mais claro hoje?</li>
+          <li>Se você errou algum item, qual foi a causa principal: lacuna conceitual, leitura de expoentes (<em>K<sub>a</sub>/K<sub>b</sub></em>) ou pressa na leitura do comando?</li>
+          <li>Anote uma revisão rápida de 5 minutos para daqui a 7 dias (repetição espaçada D+7).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Encarte Final Automático de Gabarito (Exclusivo para PDF / Impressão) -->
+    <section class="print-only print-answer-key" aria-label="Encarte de Gabarito Comentado">
+      <div class="print-header">
+        <small>SEDUC-MT · Projeto Pré-Enem Digit@l MT</small>
+        <h2 style="margin:4pt 0 0;">Encarte de Resolução Comentada e Análise de Distratores</h2>
+      </div>
+      <div id="print-answer-key-content"></div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      /* =======================================================
+         1. BANCO DE DADOS DAS 3 QUESTÕES ENEM (COMPLETO, SEM PLACEHOLDERS)
+         ======================================================= */
+      const QUIZ_DATA = [
+        {
+          id: "QUI-S1-02",
+          origem: "Item Autoral · Banco Pré-Enem Digit@l MT (SEDUC-MT)",
+          habilidade: "C7 – H24",
+          tri: "Fácil",
+          triClass: "tri-facil",
+          xp: 100,
+          textoBase: "Solos do Cerrado mato-grossense apresentam naturalmente elevada acidez (baixo pH), o que dificulta a absorção de nutrientes essenciais pelas lavouras de soja e milho. Para corrigir esse problema, os agricultores aplicam a técnica da calagem, incorporando ao solo o calcário agrícola, cujo principal componente químico é o carbonato de cálcio (CaCO₃), um sal de caráter básico que consome os íons H⁺ em excesso no solo úmido.",
+          comando: "O processo químico responsável pela correção da acidez do solo descrito no texto é uma reação de:",
+          correta: "A",
+          alternativas: {
+            A: "Neutralização ácido-base.",
+            B: "Saponificação.",
+            C: "Esterificação.",
+            D: "Combustão incompleta.",
+            E: "Polimerização por adição."
+          },
+          feedbacks: {
+            A: "Mandou muito bem! O carbonato de cálcio (CaCO₃) possui caráter básico em meio aquoso e reage com os íons H⁺ em excesso no solo ácido, elevando o pH por meio de uma reação de neutralização ácido-base (CaCO₃ + 2H⁺ → Ca²⁺ + H₂O + CO₂).",
+            B: "Atenção ao processo! Saponificação é a hidrólise alcalina de ésteres (óleos ou gorduras) para fabricar sabão e glicerol. Na calagem, um sal básico consome íons ácidos H⁺.",
+            C: "Quase lá, revise as funções orgânicas! Esterificação é a reação entre ácido carboxílico e álcool formando éster e água — diferente do encontro entre um sal básico e os íons H⁺ do solo.",
+            D: "Sem queima envolvida! Combustão incompleta é a queima de combustível orgânico com falta de oxigênio. Foque no consumo de íons H⁺ por uma substância básica.",
+            E: "Vamos recalibrar! Polimerização por adição une pequenos monômeros insaturados para formar plásticos. Releia o trecho: 'sal de caráter básico que consome os íons H⁺'."
+          }
+        },
+        {
+          id: "ENEM-2023-PPL-Q118",
+          origem: "ENEM 2023 PPL (Caderno 6 Cinza – Q118)",
+          habilidade: "C5 – H18 / C7 – H24",
+          tri: "Médio",
+          triClass: "tri-medio",
+          xp: 150,
+          textoBase: "O odor desagradável de peixe deve-se principalmente a compostos orgânicos que contêm um grupo amino (R–NH₂), em que R representa um grupo alquil. Um chefe de cozinha experimental dispõe, em seu laboratório, de cinco soluções aquosas, dentre as quais deve escolher uma para eliminar o odor de peixe, por meio da neutralização do grupo amino. Suponha que a molécula responsável pelo odor é a metilamina (CH₃NH₂, Kb = 5,5 × 10⁻⁴).",
+          tabelaHtml: `<table><thead><tr><th>Solução aquosa</th><th>Espécie química</th><th>Dados de acidez/basicidade</th></tr></thead><tbody>
+            <tr><td>Hipoclorito de sódio (NaClO)</td><td>ClO⁻</td><td>K<sub>b</sub> = 2,5 × 10⁻⁷</td></tr>
+            <tr><td>Hidrogenocarbonato de sódio (NaHCO₃)</td><td>HCO₃⁻</td><td>K<sub>b</sub> = 2,8 × 10⁻⁸</td></tr>
+            <tr><td>Ácido etanoico</td><td>CH₃COOH</td><td>K<sub>a</sub> = 1,8 × 10⁻⁵</td></tr>
+            <tr><td>Cloreto de sódio (NaCl)</td><td>Na⁺</td><td>K<sub>a</sub> = 1,6 × 10⁻¹⁵</td></tr>
+            <tr><td>Etanol</td><td>CH₃CH₂OH</td><td>K<sub>a</sub> = 1,3 × 10⁻¹⁶</td></tr>
+          </tbody></table>`,
+          comando: "Qual substância deve ser escolhida pelo chefe de cozinha?",
+          correta: "C",
+          alternativas: {
+            A: "NaClO",
+            B: "NaHCO₃",
+            C: "CH₃COOH",
+            D: "NaCl",
+            E: "CH₃CH₂OH"
+          },
+          feedbacks: {
+            A: "Dois times iguais não se neutralizam! O hipoclorito (ClO⁻) tem caráter básico (possui Kb), assim como a metilamina. Para neutralizar uma base, precisamos de um ácido!",
+            B: "Cuidado com o senso comum! Embora o bicarbonato neutralize ácidos, na tabela ele atua com Kb = 2,8 × 10⁻⁸ (caráter básico), não neutralizando a metilamina.",
+            C: "Excelente leitura científica! Como a metilamina é uma base, o chefe precisa escolher o ácido etanoico (CH₃COOH, presente no vinagre), que apresenta o maior Ka da tabela (1,8 × 10⁻⁵), doando H⁺ à amina e eliminando o odor.",
+            D: "Fique atento ao expoente negativo! O NaCl é um sal neutro (Ka = 1,6 × 10⁻¹⁵ é desprezível, 10 bilhões de vezes menor que o do ácido etanoico).",
+            E: "Armadilha dos expoentes! O etanol tem Ka = 1,3 × 10⁻¹⁶, sendo menos ácido que a própria água. Compare: 10⁻⁵ é muito maior que 10⁻¹⁶."
+          }
+        },
+        {
+          id: "ENEM-2023-PPL-Q97",
+          origem: "ENEM 2023 PPL (Caderno 6 Cinza – Q97)",
+          habilidade: "C7 – H27",
+          tri: "Difícil",
+          triClass: "tri-dificil",
+          xp: 200,
+          textoBase: "A disponibilidade de nutrientes do solo (fertilidade) está associada à capacidade de ceder nutrientes essenciais às plantas, a qual é dependente do pH do solo. O cultivo agrícola para grande parte das espécies vegetais desenvolve-se de forma adequada no pH próximo a 6. Para isso, os produtores rurais realizam práticas agrícolas e manejo do solo de forma a minimizar os efeitos deletérios do alumínio, manganês e excesso de ferro, além de potencializar a disponibilidade de outros nutrientes, como cálcio, potássio, magnésio e fósforo. Considere um solo alcalino no qual se deseja realizar o manejo a fim de ajustar o pH e aumentar sua fertilidade.",
+          comando: "O composto que pode ser adicionado ao solo para atender a essa necessidade é:",
+          correta: "E",
+          alternativas: {
+            A: "KNO₃",
+            B: "CaCO₃",
+            C: "Na₃PO₄",
+            D: "Al₂(SO₄)₃",
+            E: "(NH₄)₂SO₄"
+          },
+          feedbacks: {
+            A: "Faltou poder acidificante! O KNO₃ vem de base forte (KOH) e ácido forte (HNO₃), sendo um sal neutro que não reduz o pH de um solo alcalino.",
+            B: "Pegadinha do piloto automático! No Cerrado (solo ácido), usamos CaCO₃ para subir o pH. Mas aqui o solo já é ALCALINO e queremos baixar o pH para 6 — o CaCO₃ deixaria o solo ainda mais alcalino.",
+            C: "Efeito contrário! O fosfato de sódio (Na₃PO₄) vem de base forte + ácido fraco, sendo um sal básico que aumentaria ainda mais o pH.",
+            D: "Olho clínico no texto-base! Embora o Al₂(SO₄)₃ seja um sal ácido, o enunciado alerta explicitamente para 'minimizar os efeitos deletérios do alumínio'. Qual outro sal ácido da lista não contém alumínio?",
+            E: "Nível Ouro conquistado! O sulfato de amônio, (NH₄)₂SO₄, é formado por ácido forte (H₂SO₄) e base fraca (NH₄OH). Em água, o íon NH₄⁺ sofre hidrólise ácida, reduzindo o pH do solo alcalino para ~6, fornecendo nitrogênio e evitando toxicidade por alumínio."
+          }
+        }
+      ];
+
+      /* =======================================================
+         2. INTEGRAÇÃO xAPI / H5P DISPATCHER (COMPATÍVEL LMS & WEB)
+         ======================================================= */
+      const xapiLog = [];
+      function emitXAPI(verbId, verbDisplay, objectId, objectName, resultObj = null) {
+        const statement = {
+          verb: { id: `http://adlnet.gov/expapi/verbs/${verbId}`, display: { "pt-BR": verbDisplay } },
+          object: {
+            id: `https://biotech.pro.br/pack-interm-mt/qui-s1-02/${objectId}`,
+            definition: { name: { "pt-BR": objectName } }
+          },
+          timestamp: new Date().toISOString(),
+          ...(resultObj ? { result: resultObj } : {})
+        };
+        xapiLog.push(statement);
+        try { sessionStorage.setItem("pack_qui_s1_02_xapi", JSON.stringify(xapiLog)); } catch (_) {}
+
+        // Integração nativa com H5P (quando embutido em Moodle/Lumi/H5P)
+        if (window.H5P && window.H5P.externalDispatcher) {
+          window.H5P.externalDispatcher.trigger("xAPI", statement);
+        }
+        // Evento customizado para telemetria estática (GitHub Pages / Analytics)
+        window.dispatchEvent(new CustomEvent("pack:xapi", { detail: statement }));
+      }
+
+      /* =======================================================
+         3. ESTADO GBL (XP, PATENTE E PROGRESSO)
+         ======================================================= */
+      const state = {
+        xp: 0,
+        cluesOpened: new Set(),
+        slidesVisited: new Set([1]),
+        questionsCorrect: new Set(),
+        currentSlide: 1,
+        totalSlides: 8
+      };
+
+      function updateProgressUI() {
+        const pct = Math.min(100, Math.round(
+          (state.cluesOpened.size / 3) * 20 +
+          (state.slidesVisited.size / state.totalSlides) * 45 +
+          (state.questionsCorrect.size / QUIZ_DATA.length) * 35
+        ));
+        let rank = "Estagiário(a)";
+        if (state.xp >= 450) rank = "Químico(a) Nível Ouro 🏆";
+        else if (state.xp >= 250) rank = "Analista Químico(a) ⚗️";
+        else if (state.xp >= 60) rank = "Detetive do Cerrado 🔍";
+
+        document.getElementById("xp-badge").textContent = `⭐ ${state.xp} XP · ${rank}`;
+        document.getElementById("progress-label").textContent = `Progresso da Missão: ${pct}%`;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+        document.getElementById("progress-bar").setAttribute("aria-valuenow", String(pct));
+
+        if (state.questionsCorrect.size === QUIZ_DATA.length) {
+          emitXAPI("completed", "concluiu", "pack-completo", "PACK Água e Funções Inorgânicas", {
+            completion: true,
+            success: true,
+            score: { raw: state.xp, max: 500 }
+          });
+        }
+      }
+
+      /* =======================================================
+         4. NAVEGAÇÃO DE ABAS PACK
+         ======================================================= */
+      window.switchTab = function(tabName) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const isTarget = btn.dataset.tab === tabName;
+          btn.setAttribute("aria-selected", String(isTarget));
+        });
+        document.querySelectorAll(".pack-tab-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+        });
+        emitXAPI("experienced", "visualizou", `aba-${tabName}`, `Aba PACK: ${tabName}`);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => window.switchTab(btn.dataset.tab));
+      });
+
+      /* =======================================================
+         5. CARTAS DE PISTAS (#partiu - Dialog Cards)
+         ======================================================= */
+      document.querySelectorAll(".clue-card").forEach((card) => {
+        const toggle = () => {
+          const id = card.dataset.clue;
+          card.classList.toggle("opened");
+          card.setAttribute("aria-expanded", String(card.classList.contains("opened")));
+          if (!state.cluesOpened.has(id)) {
+            state.cluesOpened.add(id);
+            state.xp += 15;
+            emitXAPI("interacted", "abriu pista", `pista-${id}`, `Pista Investigativa #${id}`);
+            updateProgressUI();
+          }
+        };
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      });
+
+      /* =======================================================
+         6. CARROSSEL (Bora lá! - Course Presentation 1/8 a 8/8)
+         ======================================================= */
+      const slides = document.querySelectorAll(".carousel-slide");
+      const btnPrev = document.getElementById("btn-prev-slide");
+      const btnNext = document.getElementById("btn-next-slide");
+      const counter = document.getElementById("slide-counter");
+
+      function goToSlide(num) {
+        state.currentSlide = Math.max(1, Math.min(state.totalSlides, num));
+        slides.forEach((s) => s.classList.toggle("active", Number(s.dataset.slide) === state.currentSlide));
+        counter.textContent = `Slide ${state.currentSlide} / ${state.totalSlides}`;
+        document.getElementById("tab-borala").textContent = `2. Bora lá! (Evidências ${state.currentSlide}/${state.totalSlides})`;
+        btnPrev.disabled = state.currentSlide === 1;
+        btnNext.textContent = state.currentSlide === state.totalSlides ? "Ir para E aí, entendeu? →" : "Próximo Slide →";
+
+        if (!state.slidesVisited.has(state.currentSlide)) {
+          state.slidesVisited.add(state.currentSlide);
+          state.xp += 5;
+          emitXAPI("progressed", "avançou slide", `slide-${state.currentSlide}`, `Bora lá! Slide ${state.currentSlide}/8`);
+          updateProgressUI();
+        }
+      }
+
+      btnPrev.addEventListener("click", () => goToSlide(state.currentSlide - 1));
+      btnNext.addEventListener("click", () => {
+        if (state.currentSlide === state.totalSlides) window.switchTab("entendeu");
+        else goToSlide(state.currentSlide + 1);
+      });
+
+      /* Microchecagens rápidas */
+      window.showMiniFeedback = function(elId, msg) {
+        const box = document.getElementById(elId);
+        box.textContent = msg;
+        box.classList.add("show");
+      };
+
+      /* Image Hotspots da Escala de pH (Slide 4) */
+      const hotspotDisplay = document.getElementById("hotspot-display");
+      document.querySelectorAll(".hotspot-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".hotspot-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          hotspotDisplay.innerHTML = `<strong>${btn.dataset.hotspotTitle}:</strong> ${btn.dataset.hotspotText}`;
+          emitXAPI("interacted", "inspecionou hotspot", "escala-ph", btn.dataset.hotspotTitle);
+        });
+      });
+
+      /* Image Juxtaposition Antes vs Depois (Slide 6) */
+      const juxSlider = document.getElementById("jux-slider");
+      const juxBefore = document.getElementById("jux-before");
+      const juxAfter = document.getElementById("jux-after");
+      juxSlider.addEventListener("input", () => {
+        const val = Number(juxSlider.value);
+        juxBefore.style.opacity = String(Math.max(0.35, 1 - val / 130));
+        juxAfter.style.opacity = String(Math.max(0.35, 0.25 + val / 100));
+      });
+
+      /* =======================================================
+         7. RENDERIZAÇÃO DO QUIZ ENEM (E aí, entendeu?)
+         ======================================================= */
+      const quizContainer = document.getElementById("quiz-container");
+      QUIZ_DATA.forEach((q, idx) => {
+        const article = document.createElement("article");
+        article.className = "quiz-card";
+        article.dataset.questionId = q.id;
+        article.innerHTML = `
+          <div>
+            <strong>Desafio ${idx + 1} · ${q.id}</strong>
+            <span class="tri-tag ${q.triClass}">TRI: ${q.tri}</span>
+            <div style="font-size:0.82rem; color:#475467; margin-top:0.2rem;">${q.origem} · ${q.habilidade}</div>
+          </div>
+          <p style="margin-top:0.75rem;">${q.textoBase}</p>
+          ${q.tabelaHtml || ""}
+          <p><strong>${q.comando}</strong></p>
+          <ul class="options-list">
+            ${Object.entries(q.alternativas).map(([letter, text]) => `
+              <li>
+                <button type="button" class="option-btn" data-q="${idx}" data-letter="${letter}">
+                  <span class="option-letter">${letter}</span>
+                  <span>${text}</span>
+                </button>
+              </li>
+            `).join("")}
+          </ul>
+          <div class="quiz-feedback" id="q-fb-${idx}" aria-live="polite"></div>
+        `;
+        quizContainer.appendChild(article);
+      });
+
+      quizContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".option-btn");
+        if (!btn) return;
+        const qIdx = Number(btn.dataset.q);
+        const chosen = btn.dataset.letter;
+        const q = QUIZ_DATA[qIdx];
+        const card = btn.closest(".quiz-card");
+        const fbBox = document.getElementById(`q-fb-${qIdx}`);
+        const isCorrect = chosen === q.correta;
+
+        card.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("correct", "wrong"));
+        btn.classList.add(isCorrect ? "correct" : "wrong");
+
+        fbBox.className = `quiz-feedback ${isCorrect ? "show-ok" : "show-err"}`;
+        fbBox.innerHTML = `<strong>${isCorrect ? "✅ Resposta Correta!" : "❌ Vamos revisar o raciocínio:"}</strong> ${q.feedbacks[chosen]}`;
+
+        if (isCorrect && !state.questionsCorrect.has(q.id)) {
+          state.questionsCorrect.add(q.id);
+          state.xp += q.xp;
+          updateProgressUI();
+        }
+        emitXAPI("answered", "respondeu questão", q.id, `${q.id} (${q.tri})`, {
+          success: isCorrect,
+          response: chosen,
+          score: { raw: isCorrect ? q.xp : 0, max: q.xp }
+        });
+      });
+
+      /* =======================================================
+         8. MÓDULO BOTÃO PDF DINÂMICO (beforeprint / afterprint)
+         ======================================================= */
+      function prepareDynamicPDF() {
+        // 1. Gera legenda numerada dos hotspots para o documento impresso
+        document.querySelectorAll("[data-hotspot-container]").forEach((container) => {
+          if (container.querySelector(".hotspot-print-legend")) return;
+          const ol = document.createElement("ol");
+          ol.className = "hotspot-print-legend print-only";
+          container.querySelectorAll("[data-hotspot-title]").forEach((spot) => {
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>${spot.dataset.hotspotTitle}:</strong> ${spot.dataset.hotspotText}`;
+            ol.appendChild(li);
+          });
+          container.appendChild(ol);
+        });
+
+        // 2. Compila automaticamente o Encarte Final de Gabarito e Distratores
+        const keyBox = document.getElementById("print-answer-key-content");
+        if (keyBox && !keyBox.dataset.built) {
+          keyBox.innerHTML = QUIZ_DATA.map((q, i) => {
+            const distractorList = Object.entries(q.feedbacks)
+              .filter(([letter]) => letter !== q.correta)
+              .map(([letter, text]) => `<li><strong>Alt. ${letter} (Distrator):</strong> ${text}</li>`)
+              .join("");
+            return `
+              <article class="answer-key-item">
+                <h3 style="margin:0 0 6pt;">Desafio ${i + 1} (${q.id} · ${q.habilidade} · TRI: ${q.tri})</h3>
+                <p style="margin:0 0 6pt;"><strong>Gabarito: Alternativa ${q.correta}</strong> — ${q.feedbacks[q.correta]}</p>
+                <p style="margin:0 0 4pt;"><strong>Análise dos Distratores:</strong></p>
+                <ul style="margin:0; padding-left:16pt;">${distractorList}</ul>
+              </article>
+            `;
+          }).join("");
+          keyBox.dataset.built = "true";
+        }
+      }
+
+      window.addEventListener("beforeprint", prepareDynamicPDF);
+      document.getElementById("btn-export-pdf").addEventListener("click", () => {
+        prepareDynamicPDF();
+        emitXAPI("interacted", "exportou PDF", "pdf-dinamico", "Exportação Apostilada PDF");
+        window.print();
+      });
+
+      // Inicialização
+      updateProgressUI();
+      emitXAPI("experienced", "iniciou", "pack-qui-s1-02", "PACK Água e Funções Inorgânicas");
+    })();
+  </script>
+</body>
+</html>
