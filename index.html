@@ -488,6 +488,26 @@
       .jux-grid { grid-template-columns: 1fr; }
     }
 
+    /* Rodapé */
+    .site-footer {
+      background: var(--color-primary-dark);
+      color: #e2e8f0;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .site-footer a {
+      color: #fde68a;
+    }
+
+
     /* =======================================================
        MÓDULO DE IMPRESSÃO / PDF DINÂMICO (@media print)
        ======================================================= */
@@ -538,6 +558,21 @@
       }
       svg, table, figure { break-inside: avoid; page-break-inside: avoid; }
     }
+
+
+  .site-footer {
+    background: #f8fafc !important;
+    color: #1e293b !important;
+    border-top: 2px solid #0f5132;
+    padding: 1rem 0 !important;
+  }
+
+  .site-footer a {
+    color: #0b4f6c !important;
+  }
+}
+
+
   </style>
 </head>
 <body>
@@ -547,21 +582,11 @@
     <small>SEDUC-MT · Projeto Pré-Enem Digit@l MT · Química (C7 – H24 | Item QUI-S1-02)</small>
     <h1>PACK Interativo: Água, Funções Inorgânicas e Reação de Neutralização</h1>
     <p style="margin:0; font-size:9.5pt; color:#475467;">Roteiro Apostilado Dinâmico — Versão Estudante (Foco ENEM 2027)</p>
-    <div class="logos">
-      <img src="assets/biotech_edudesign.png" alt="Bio+Tech EduDesign" />
-      <img src="assets/pre_enem.png" alt="Pré-Enem Digit@l MT" />
-      <img src="assets/gov_mato_grosso.png" alt="Governo do Estado de Mato Grosso" />
-    </div>
   </header>
 
   <!-- Barra Superior Interativa (Web) -->
   <header class="pack-topbar no-print">
     <div class="topbar-inner">
-      <div class="logos">
-        <img src="assets/biotech_edudesign.png" alt="Bio+Tech EduDesign" />
-        <img src="assets/pre_enem.png" alt="Pré-Enem Digit@l MT" />
-        <img src="assets/gov_mato_grosso.png" alt="Governo do Estado de Mato Grosso" />
-      </div>
       <div>
         <span class="brand-tag">SEDUC-MT · Pré-Enem Digit@l MT · Química (QUI-S1-02)</span>
         <p class="pack-title-mini">Solo azedo, soja travada: Água, Ácidos, Bases, Sais e Neutralização</p>
@@ -867,6 +892,58 @@
       <div id="print-answer-key-content"></div>
     </section>
   </main>
+
+    <!-- =====================================================================
+       RODAPÉ INSTITUCIONAL
+       ===================================================================== -->
+  <footer role="contentinfo" style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 2rem 1.5rem; font-family: system-ui, -apple-system, sans-serif; color: #334155; font-size: 0.9rem; line-height: 1.5;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    
+    <!-- Linha Superior: Logos centralizadas em uma única coluna -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0;">
+      <img src="assets/biotech_edudesign.png" alt="Bio+Tech EduDesign" style="max-height: 48px; width: auto;" />
+      <img src="assets/pre_enem.png" alt="Pré-Enem Digit@l MT" style="max-height: 48px; width: auto;" />
+      <img src="assets/gov_mato_grosso.png" alt="Governo do Estado de Mato Grosso" style="max-height: 48px; width: auto;" />
+    </div>
+
+    <!-- Linha Inferior: 2 Blocos (Esquerda e Direita) -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.5rem;">
+      
+      <!-- Bloco Esquerda: Créditos e Links -->
+      <div style="text-align: left; flex: 1 1 300px;">
+        <strong style="color: #072d8c; display: block; margin-bottom: 0.35rem;">
+          Projeto Pré-Enem Digit@l MT — SEDUC-MT 
+        </strong>
+        <p style="margin: 0 0 0.35rem 0;">
+          PACK • Curadoria Pedagógica em Química &amp; Design Instrucional por <strong>Bio+Tech EduDesign</strong>.
+        </p>
+        <p style="margin: 0;">
+          Publicado em: 
+          <a href="https://biotech.pro.br/pack-agua-funcao-inorg/" target="_blank" rel="noopener noreferrer" style="color: #072d8c; text-decoration: underline;">
+            biotech.pro.br/pack-agua-funcao-inorg/
+          </a>
+        </p>
+      </div>
+      
+      <!-- Bloco Direita: Licenciamento e Privacidade -->
+      <div style="text-align: right; flex: 1 1 300px;">
+        <strong style="color: #072d8c; display: block; margin-bottom: 0.35rem;">
+          Licenciamento Aberto &amp; Privacidade
+        </strong>
+        <p style="margin: 0 0 0.35rem 0;">
+          Código-fonte: Licença <strong>MIT</strong> | Conteúdo e SVGs: <strong>CC BY-SA 4.0</strong>.
+        </p>
+        <p style="margin: 0;">
+          Conformidade <strong>WCAG AA</strong> e <strong>LGPD</strong> (zero cookies/PII).
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+
 
   <script>
     (() => {
