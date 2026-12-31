@@ -43,10 +43,40 @@ O arquivo `js/app.js` detecta automaticamente a presença do objeto global `wind
 - [Relatório de Uso Responsável de IA](docs/RELATORIO_USO_IA.md)
 - [Plano de Sprints (Pós-ENEM 2026)](docs/PLANO_DE_SPRINTS.md)
 
-## 6. Créditos
+## 6. Como Citar
+Se você utilizar este Objeto de Aprendizagem Digital (OAD) em suas aulas, formações ou pesquisas acadêmicas, por favor cite-o conforme o padrão abaixo:
 
-**🧬 Feito com carinho para os estudantes de Mato Grosso 🧬**
-<div align="center">
+**Formato ABNT (NBR 6023)**
+```markdown
+BALCAÇAR, Pâmella Araújo; THEODORO, Thais Silva Verão. PACK Interativo — Água, Funções Inorgânicas e Neutralização. Versão 1.0.0. [S. l.]: 
+Zenodo, 2026. Software. DOI: 10.5281/zenodo.25847638. Disponível em: https://doi.org/10.5281/zenodo.25847638. Acesso em: 00 mês. 0000.
+```
+
+BibTeX
+```BibTeX
+@software{balcacar_2026_pack_agua_funcao_inorg,
+  author       = {Balcaçar, Pâmella Araújo and Theodoro, Thais Silva Verão},
+  title        = {{PACK Interativo — Água, Funções Inorgânicas e Neutralização}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25847638},
+  url          = {https://doi.org/10.5281/zenodo.25847638}
+}
+```
+
+Os metadados completos de citação também estão disponíveis no arquivo CITATION.cff na raiz deste repositório.
+
+## 7. Créditos
+
+**Autoria:**
+Pâmella Araújo Balcaçar — Secretaria de Estado de Educação de Mato Grosso (SEDUC-MT)
+Thais Silva Verão Theodoro — Secretaria de Estado de Educação de Mato Grosso (SEDUC-MT)
+
+🧬 Feito com carinho para os estudantes de Mato Grosso 🧬
+
+<div>
   <img src="assets/biotech_edudesign.png" alt="Bio+Tech EduDesign" height="60">
   <img src="assets/pre_enem.png" alt="Pré-Enem Digit@l MT" height="60">
   <img src="assets/gov_mato_grosso.png" alt="Governo do Estado de Mato Grosso" height="60">
