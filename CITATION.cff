@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Se você utilizar este Objeto de Aprendizagem Digital em suas pesquisas ou aulas, por favor cite-o utilizando os metadados abaixo."
+title: "PACK Interativo — Água, Funções Inorgânicas e Neutralização"
+authors:
+- family-names: Araújo Balcaçar
+    given-names: Pâmella
+    orcid: https://orcid.org/0000-0002-1542-8566
+    affiliation: Secretaria de Estado de Educação de Mato Grosso (SEDUC-MT)
+- family-names: Verão Theodoro
+    given-names: Thais Silva
+    orcid: https://orcid.org/0000-0002-9053-7121
+    affiliation: Secretaria de Estado de Educação de Mato Grosso (SEDUC-MT)
+version: 1.0.0
+doi: 10.5281/zenodo.25847638
+date-released: 2026-12-31
+url: "https://bio-tech-edu.github.io/pack-agua-funcao-inorg"
+repository-code: "https://github.com/Bio-Tech-Edu/pack-agua-funcao-inorg"
+abstract: >-
+    Vou localizar a ficha pedagógica no repositório e usar seus dados para produzir o abstract.
+
+Este roteiro de aprendizagem aborda água, funções inorgânicas e reação de neutralização a partir da situação real de uma lavoura de soja em solo ácido no Cerrado mato-grossense. Por meio de uma missão gamificada, os estudantes investigam como ácidos, bases, sais e óxidos se comportam em solução aquosa e como o calcário contribui para corrigir o pH do solo. Com base na competência e nas habilidades do ENEM, o recurso desenvolve a compreensão de propriedades, fórmulas e nomenclatura de substâncias inorgânicas, além da aplicação de conceitos químicos em problemas ambientais, agrícolas, relacionados à saúde e ao cotidiano.
+keywords:
+  - Objeto de Aprendizagem Digital
+  - PACK Interativo
+  - Funções inorgânicas
+  - Química
+  - Ensino Médio
+  - Metodologias Ativas
+license: MIT
